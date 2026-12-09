@@ -9,27 +9,30 @@ let columnAmount = 4;
  Create grid with for loops
  */
 
-for (let i =0; i < rowAmount; i++) {
+
+function createGrid(rowAmount, columnAmount) {
+
+    for (let i =0; i < rowAmount; i++) {
     
-    let divName = 'row' + (i+1).toString();
+        let divName = 'row' + (i+1).toString();
 
-    let row = document.createElement('div');
-    row.id = divName;
-    row.classList.add('row');
+        let row = document.createElement('div');
+        row.id = divName;
+        row.classList.add('row');
 
 
-    for (let j = 0; j< columnAmount; j++) {
+        for (let j = 0; j< columnAmount; j++) {
 
-        let columnDivName = 'block' + (i+1).toString();
+            let columnDivName = 'block' + (i+1).toString();
         
-        let block = document.createElement('div');
-        block.id = columnDivName;
-        block.classList.add('block');
+            let block = document.createElement('div');
+            block.id = columnDivName;
+            block.classList.add('block');
 
-        row.appendChild(block);
+            row.appendChild(block);
 
-        block.addEventListener('mouseout', () => {
-            block.style.backgroundColor = 'black';
+            block.addEventListener('mouseout', () => {
+                block.style.backgroundColor = 'black';
         })
         
     }
@@ -38,7 +41,15 @@ for (let i =0; i < rowAmount; i++) {
     bigContainerDiv.appendChild(row);
 }
 
+    
+}
 
+
+const createGridButton = document.querySelector('#grid-button');
+createGridButton.addEventListener('click', () => {
+    let gridDialog = document.querySelector('#grid-dialog');
+    gridDialog.showModal();
+})
 
 
 
