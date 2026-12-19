@@ -54,10 +54,19 @@ createGridButton.addEventListener('click', () => {
 const submitNumberButton = document.querySelector('#create-button');
 submitNumberButton.addEventListener('click', ()=> {
     let numberOfRows = Number(document.querySelector('#rows-input').value);
-    let numberOfColumns = Number(document.querySelector('#columns-input').value);
+
+    if (Number.isNaN(numberOfRows)) {
+        let useValidNumber = alert('Please enter a valid number');
+        return;
+    }
+
+    if (numberOfRows > 100) {
+        let useLessThan100 = alert('Please enter a value less than or equal to 100');
+        return;
+    }
 
     bigContainerDiv.textContent = '';
-    createGrid(numberOfRows, numberOfColumns);
+    createGrid(numberOfRows, numberOfRows);
 })
 
 const closeDialogButton = document.querySelector('#no-btn');
