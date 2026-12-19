@@ -12,11 +12,21 @@
 
     <button id = "grid-button">Create Grid</button>
     <dialog id = 'grid-dialog'>
-        <label for="rows-input">Enter number of rows: </label>
-        <input type="text" name="rows-input">
+        <div id = 'grid-dialog-header'>
+            <button id = 'no-btn'> &times;</button>
+        </div>
+        <p>
+            <label for="rows-input">Enter number of rows: </label>
+            <input type="text" name="rows-input" id = "rows-input">
 
-        <label for="columns-input">Enter number of blocks in each row: </label>
-        <input type="text" name="columns-input">
+        </p>
+
+        <p>
+            <label for="columns-input">Enter number of columns: </label>
+            <input type="text" name="columns-input" id = "columns-input">
+        </p>
+
+        <button id = 'create-button'>Create</button>
 
     </dialog>
     

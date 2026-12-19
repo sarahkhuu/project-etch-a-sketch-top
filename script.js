@@ -1,8 +1,6 @@
 const bigContainerDiv = document.querySelector(".flex-container");
 
 
-let rowAmount = 4;
-let columnAmount = 4;
 
 
 /**
@@ -44,12 +42,32 @@ function createGrid(rowAmount, columnAmount) {
     
 }
 
+createGrid(4, 4);
+
 
 const createGridButton = document.querySelector('#grid-button');
 createGridButton.addEventListener('click', () => {
     let gridDialog = document.querySelector('#grid-dialog');
     gridDialog.showModal();
 })
+
+const submitNumberButton = document.querySelector('#create-button');
+submitNumberButton.addEventListener('click', ()=> {
+    let numberOfRows = Number(document.querySelector('#rows-input').value);
+    let numberOfColumns = Number(document.querySelector('#columns-input').value);
+
+    bigContainerDiv.textContent = '';
+    createGrid(numberOfRows, numberOfColumns);
+})
+
+const closeDialogButton = document.querySelector('#no-btn');
+closeDialogButton.addEventListener('click', ()=>
+{
+    let gridDialog = document.querySelector('#grid-dialog');
+    gridDialog.close();
+})
+
+
 
 
 
